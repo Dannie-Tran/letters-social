@@ -6,6 +6,7 @@ import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import Snowfall from "./components/Snowfall";
 import MapView from "./components/MapView";
+import BackToTop from "./components/BackToTop";
 import { TOPICS, initialPosts } from "./data/posts";
 import { getPosts, sendPost } from "./services/postService";
 import { formatCurrentTime } from "./utils/postUtils";
@@ -394,6 +395,7 @@ function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }
