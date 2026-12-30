@@ -35,6 +35,8 @@ jobs:
 
       - name: Build
         working-directory: letters-social
+        env:
+          VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
         run: npm run build
 
       - name: Setup Pages

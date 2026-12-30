@@ -36,6 +36,14 @@ function PostCard({ post, onLike }) {
         </button>
       )}
 
+      {post.location && (
+        <p className="post-location">
+          📍 Có vị trí đính kèm ({post.location.lat.toFixed(5)},{" "}
+          {post.location.lng.toFixed(5)}
+          {post.location.placeName ? ` · ${post.location.placeName}` : ""})
+        </p>
+      )}
+
       <div className="post-actions">
         <span className="like-count">{post.likes} lượt thích</span>
         <button

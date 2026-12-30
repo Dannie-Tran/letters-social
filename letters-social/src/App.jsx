@@ -5,6 +5,7 @@ import UncontrolledPostForm from "./components/UncontrolledPostForm";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import Snowfall from "./components/Snowfall";
+import MapView from "./components/MapView";
 import { TOPICS, initialPosts } from "./data/posts";
 import { getPosts, sendPost } from "./services/postService";
 import { formatCurrentTime } from "./utils/postUtils";
@@ -29,6 +30,9 @@ function App() {
   const [posts, setPosts] = useState(initialPosts);
   const [showFeed, setShowFeed] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [attachedLocation, setAttachedLocation] = useState(null);
   const [formMode, setFormMode] = useState("controlled");
   const [selectedTopic, setSelectedTopic] = useState("Tất cả");
   const [likedOnly, setLikedOnly] = useState(false);
@@ -110,6 +114,12 @@ function App() {
     }
   }
 
+  function handleUseLocationForPost() {
+    if (!selectedLocation) return;
+    setAttachedLocation(selectedLocation);
+    setShowForm(true);
+  }
+
   async function handleAddPost(newPost) {
     try {
       setSending(true);
@@ -119,11 +129,13 @@ function App() {
         id: `local-${Date.now()}`,
         time: formatCurrentTime(),
         ...newPost,
+        ...(attachedLocation ? { location: attachedLocation } : {}),
         likes: 0,
         liked: false,
         comments: [],
       };
       setPosts((current) => [localPost, ...current]);
+      setAttachedLocation(null);
       setShowForm(false);
       setShowFeed(true);
       setSelectedTopic("Tất cả");
@@ -186,6 +198,13 @@ function App() {
             <button
               type="button"
               className="btn-outline"
+              onClick={() => setShowMap((v) => !v)}
+            >
+              {showMap ? "Ẩn bản đồ" : "🗺️ Hiện bản đồ"}
+            </button>
+            <button
+              type="button"
+              className="btn-outline"
               disabled={loading || reloading}
               onClick={handleReloadApi}
             >
@@ -193,6 +212,33 @@ function App() {
             </button>
           </div>
         </div>
+
+        {showMap && (
+          <section className="map-panel" aria-label="Bản đồ cộng đồng Letters Social Mini">
+            <h2>🗺️ Bản đồ cộng đồng Letters Social Mini</h2>
+            <MapView onLocationChange={setSelectedLocation} />
+            {selectedLocation ? (
+              <div className="map-location-bar">
+                <p className="map-coords">
+                  Đã chọn:{" "}
+                  <strong>
+                    {selectedLocation.lat.toFixed(5)}, {selectedLocation.lng.toFixed(5)}
+                  </strong>
+                  {selectedLocation.placeName ? ` — ${selectedLocation.placeName}` : ""}
+                </p>
+                <button
+                  type="button"
+                  className="btn-attach-location"
+                  onClick={handleUseLocationForPost}
+                >
+                  📍 Sử dụng vị trí này cho bài đăng
+                </button>
+              </div>
+            ) : (
+              <p className="map-hint">Nhấn vào bản đồ để chọn vị trí.</p>
+            )}
+          </section>
+        )}
 
         {showForm && (
           <section className="composer-card" aria-label="Biểu mẫu đăng bài viết mới">
@@ -219,6 +265,25 @@ function App() {
                 </button>
               </div>
             </div>
+
+            {attachedLocation && (
+              <div className="attached-location-bar">
+                <span>
+                  📍 Vị trí đính kèm:{" "}
+                  <strong>
+                    {attachedLocation.lat.toFixed(5)}, {attachedLocation.lng.toFixed(5)}
+                  </strong>
+                  {attachedLocation.placeName ? ` · ${attachedLocation.placeName}` : ""}
+                </span>
+                <button
+                  type="button"
+                  className="btn-clear-location"
+                  onClick={() => setAttachedLocation(null)}
+                >
+                  Bỏ vị trí
+                </button>
+              </div>
+            )}
 
             {sending && (
               <p className="api-status" role="status">
