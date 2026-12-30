@@ -3,6 +3,26 @@ import { sanitizeText } from "../utils/postUtils";
 import { BrandLogo } from "./ChristmasDecor";
 import MapView from "./MapView";
 
+const FEATURES = [
+  "Đăng bài Controlled / Uncontrolled, Validation & lọc HTML",
+  "Like tương tác, lọc theo chủ đề & lọc bài đã thích",
+  "Xem thêm / Thu gọn bài dài, ẩn hiện bảng tin",
+  "Kết nối REST API (GET/POST, Loading/Error, tải lại)",
+  "Bản đồ Mapbox, tìm địa điểm & đính kèm vị trí",
+  "Chế độ Sáng / Tối, hiệu ứng tuyết rơi & Back to Top",
+];
+
+const TECH_STACK = [
+  "React 19",
+  "Vite 8",
+  "JavaScript",
+  "CSS3",
+  "REST API",
+  "Mapbox GL",
+  "Geocoder",
+  "GitHub Pages",
+];
+
 function Footer() {
   const feedbackRef = useRef(null);
   const [feedbackNotice, setFeedbackNotice] = useState("");
@@ -93,6 +113,27 @@ function Footer() {
             </form>
             {feedbackError && <p className="field-error footer-msg">{feedbackError}</p>}
             {feedbackNotice && <p className="form-success footer-msg">{feedbackNotice}</p>}
+          </div>
+
+          {/* Cột ở giữa: Tính năng & Công nghệ đang sử dụng */}
+          <div className="footer-center">
+            <h4 className="footer-section-label">✨ Tính năng nổi bật</h4>
+            <ul className="footer-feature-list">
+              {FEATURES.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+
+            <h4 className="footer-section-label footer-tech-heading">
+              ⚙️ Công nghệ sử dụng
+            </h4>
+            <div className="footer-tech-tags">
+              {TECH_STACK.map((tech) => (
+                <span key={tech} className="footer-tech-tag">
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Cột bên phải: Bản đồ Mapbox trực tiếp */}
