@@ -222,6 +222,13 @@ body {
   min-width: 0;
 }
 
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .brand-logo {
   width: 42px;
   height: 42px;

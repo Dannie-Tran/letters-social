@@ -72,14 +72,19 @@ export function BrandLogo({ className = "brand-logo" }) {
   const flapId = `${uid}-flap`;
 
   return (
-    <svg
-      className={className}
-      viewBox="0 0 88 88"
-      fill="none"
-      role="img"
-      aria-label="Logo Letters Social Mini"
+    <span
+      className="brand-logo-wrap"
+      title="Logo của website Letters Social Mini"
     >
-      <defs>
+      <svg
+        className={className}
+        viewBox="0 0 88 88"
+        fill="none"
+        role="img"
+        aria-label="Logo của website Letters Social Mini"
+      >
+        <title>Logo của website Letters Social Mini</title>
+        <defs>
         <linearGradient id={bgId} x1="10" y1="6" x2="78" y2="82" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#dc2626" />
           <stop offset="58%" stopColor="#991b1b" />
@@ -147,7 +152,8 @@ export function BrandLogo({ className = "brand-logo" }) {
       <circle cx="66.5" cy="21.5" r="3" fill="#ef4444" stroke="#fef08a" strokeWidth="0.8" />
       <circle cx="71" cy="18.5" r="2.4" fill="#dc2626" stroke="#fef08a" strokeWidth="0.7" />
       <circle cx="62.5" cy="18.8" r="2.2" fill="#f87171" stroke="#fef08a" strokeWidth="0.7" />
-    </svg>
+      </svg>
+    </span>
   );
 }
 
