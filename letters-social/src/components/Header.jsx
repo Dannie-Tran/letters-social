@@ -9,7 +9,7 @@ function Header({ theme, onToggleTheme, snowEnabled, onToggleSnow }) {
           <BrandLogo />
           <div className="brand-text">
             <h1>Letters Social Mini</h1>
-            <p>Bảng tin lớp Ứng dụng Web · Giáng Sinh An Lành</p>
+            <p>Giáng Sinh An Lành</p>
           </div>
         </div>
 
