@@ -4,12 +4,12 @@ import { BrandLogo } from "./ChristmasDecor";
 import MapView from "./MapView";
 
 const FEATURES = [
-  "Đăng bài Controlled / Uncontrolled, Validation & lọc HTML",
-  "Like tương tác, lọc theo chủ đề & lọc bài đã thích",
-  "Xem thêm / Thu gọn bài dài, ẩn hiện bảng tin",
-  "Kết nối REST API (GET/POST, Loading/Error, tải lại)",
-  "Bản đồ Mapbox, tìm địa điểm & đính kèm vị trí",
-  "Chế độ Sáng / Tối, hiệu ứng tuyết rơi & Back to Top",
+  "Đăng bài & Validation",
+  "Like & Lọc bài viết",
+  "Xem thêm / Thu gọn",
+  "Kết nối REST API",
+  "Bản đồ & Vị trí",
+  "Chế độ Sáng / Tối",
 ];
 
 const TECH_STACK = [
@@ -19,7 +19,6 @@ const TECH_STACK = [
   "CSS3",
   "REST API",
   "Mapbox GL",
-  "Geocoder",
   "GitHub Pages",
 ];
 
@@ -40,7 +39,7 @@ function Footer() {
     }
 
     setFeedbackError("");
-    setFeedbackNotice(`🎄 Cảm ơn góp ý của bạn: "${cleaned}"`);
+    setFeedbackNotice(`Cảm ơn góp ý của bạn: "${cleaned}"`);
     e.currentTarget.reset();
   }
 
@@ -48,14 +47,14 @@ function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-grid">
-          {/* Cột bên trái: Logo website, Thông tin nhà phát triển, GitHub & Góp ý nhanh */}
+          {/* Cột 1 (Trái): Logo, Thông tin nhà phát triển, GitHub & Góp ý nhanh */}
           <div className="footer-left">
             <div className="footer-brand">
               <BrandLogo className="footer-logo" />
               <div>
                 <h3 className="footer-title">Letters Social Mini</h3>
                 <p className="footer-tagline">
-                  Mạng xã hội mini chia sẻ bài viết, cảm xúc &amp; vị trí trực quan.
+                  Mạng xã hội mini chia sẻ bài viết &amp; vị trí.
                 </p>
               </div>
             </div>
@@ -94,19 +93,19 @@ function Footer() {
                   rel="noreferrer"
                   className="footer-repo-link"
                 >
-                  Mã nguồn: letters-social ↗
+                  letters-social ↗
                 </a>
               </div>
             </div>
 
             <form className="footer-feedback" onSubmit={handleFeedbackSubmit} noValidate>
-              <label htmlFor="footer-feedback-input">🎁 Góp ý nhanh:</label>
+              <label htmlFor="footer-feedback-input">Góp ý nhanh:</label>
               <div className="footer-feedback-row">
                 <input
                   id="footer-feedback-input"
                   type="text"
                   ref={feedbackRef}
-                  placeholder="Gửi góp ý hoặc lời chúc Giáng Sinh..."
+                  placeholder="Gửi góp ý hoặc lời chúc..."
                 />
                 <button type="submit">Gửi</button>
               </div>
@@ -115,30 +114,29 @@ function Footer() {
             {feedbackNotice && <p className="form-success footer-msg">{feedbackNotice}</p>}
           </div>
 
-          {/* Cột ở giữa: Tính năng & Công nghệ đang sử dụng */}
-          <div className="footer-center">
-            <h4 className="footer-section-label">✨ Tính năng nổi bật</h4>
-            <ul className="footer-feature-list">
+          {/* Cột 2 (Giữa - trái): Tính năng */}
+          <div className="footer-col">
+            <h4 className="footer-section-label">Tính năng</h4>
+            <ul className="footer-plain-list">
               {FEATURES.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-
-            <h4 className="footer-section-label footer-tech-heading">
-              ⚙️ Công nghệ sử dụng
-            </h4>
-            <div className="footer-tech-tags">
-              {TECH_STACK.map((tech) => (
-                <span key={tech} className="footer-tech-tag">
-                  {tech}
-                </span>
-              ))}
-            </div>
           </div>
 
-          {/* Cột bên phải: Bản đồ Mapbox trực tiếp */}
+          {/* Cột 3 (Giữa - phải): Công nghệ */}
+          <div className="footer-col">
+            <h4 className="footer-section-label">Công nghệ</h4>
+            <ul className="footer-plain-list">
+              {TECH_STACK.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Cột 4 (Phải): Bản đồ Mapbox */}
           <div className="footer-right">
-            <h4 className="footer-map-heading">📍 Bản đồ vị trí</h4>
+            <h4 className="footer-map-heading">Bản đồ vị trí</h4>
             <MapView compact onLocationChange={setFooterLocation} />
             <p className="footer-map-caption">
               {footerLocation
@@ -149,7 +147,7 @@ function Footer() {
         </div>
 
         <p className="footer-copy">
-          ❄ © 2026 | Letters Social Mini · Phát triển bởi Trần Thanh Đạt (@Dannie-Tran) ❄
+          © 2026 Letters Social Mini · Phát triển bởi Trần Thanh Đạt (@Dannie-Tran)
         </p>
       </div>
     </footer>
