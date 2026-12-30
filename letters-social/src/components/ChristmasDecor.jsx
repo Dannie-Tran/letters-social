@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 const LIGHT_BULBS = [
   { x: 40, y: 17, color: "#ef4444", delay: "0s" },
   { x: 115, y: 24, color: "#facc15", delay: "0.4s" },
@@ -63,6 +65,12 @@ export function ChristmasLights() {
 }
 
 export function BrandLogo({ className = "brand-logo" }) {
+  const uid = useId();
+  const bgId = `${uid}-bg`;
+  const goldId = `${uid}-gold`;
+  const envId = `${uid}-env`;
+  const flapId = `${uid}-flap`;
+
   return (
     <svg
       className={className}
@@ -72,27 +80,27 @@ export function BrandLogo({ className = "brand-logo" }) {
       aria-label="Logo Letters Social Mini"
     >
       <defs>
-        <linearGradient id="lsmBgGrad" x1="10" y1="6" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+        <linearGradient id={bgId} x1="10" y1="6" x2="78" y2="82" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#dc2626" />
           <stop offset="58%" stopColor="#991b1b" />
           <stop offset="100%" stopColor="#14532d" />
         </linearGradient>
-        <linearGradient id="lsmGoldGrad" x1="8" y1="8" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+        <linearGradient id={goldId} x1="8" y1="8" x2="80" y2="80" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#fef08a" />
           <stop offset="50%" stopColor="#facc15" />
           <stop offset="100%" stopColor="#ca8a04" />
         </linearGradient>
-        <linearGradient id="lsmEnvGrad" x1="44" y1="28" x2="44" y2="66" gradientUnits="userSpaceOnUse">
+        <linearGradient id={envId} x1="44" y1="28" x2="44" y2="66" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#ffffff" />
           <stop offset="100%" stopColor="#e2e8f0" />
         </linearGradient>
-        <linearGradient id="lsmFlapGrad" x1="44" y1="28" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+        <linearGradient id={flapId} x1="44" y1="28" x2="44" y2="50" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#fffbeb" />
           <stop offset="100%" stopColor="#f1f5f9" />
         </linearGradient>
       </defs>
 
-      <rect x="4" y="4" width="80" height="80" rx="22" fill="url(#lsmBgGrad)" stroke="url(#lsmGoldGrad)" strokeWidth="3" />
+      <rect x="4" y="4" width="80" height="80" rx="22" fill={`url(#${bgId})`} stroke={`url(#${goldId})`} strokeWidth="3" />
       <rect x="9" y="9" width="70" height="70" rx="17" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1.2" />
 
       <path
@@ -104,7 +112,7 @@ export function BrandLogo({ className = "brand-logo" }) {
 
       <path
         d="M24 29 H64 A5 5 0 0 1 69 34 V56 A5 5 0 0 1 64 61 H35 L23.5 69.5 C22.5 70.2 21.3 69.4 21.6 68.2 L23.6 61 H24 A5 5 0 0 1 19 56 V34 A5 5 0 0 1 24 29 Z"
-        fill="url(#lsmEnvGrad)"
+        fill={`url(#${envId})`}
         stroke="#cbd5e1"
         strokeWidth="1"
       />
@@ -112,13 +120,13 @@ export function BrandLogo({ className = "brand-logo" }) {
       <path d="M67 59 L50 45" stroke="#cbd5e1" strokeWidth="1.5" strokeLinecap="round" />
       <path
         d="M20.5 31.5 L44 48.5 L67.5 31.5"
-        fill="url(#lsmFlapGrad)"
+        fill={`url(#${flapId})`}
         stroke="#cbd5e1"
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
 
-      <circle cx="44" cy="48" r="8.5" fill="#dc2626" stroke="url(#lsmGoldGrad)" strokeWidth="2" />
+      <circle cx="44" cy="48" r="8.5" fill="#dc2626" stroke={`url(#${goldId})`} strokeWidth="2" />
       <path
         d="M44 52.3 C44 52.3 39.2 49.3 39.2 46.5 C39.2 45 40.3 44 41.7 44 C42.7 44 43.5 44.5 44 45.3 C44.5 44.5 45.3 44 46.3 44 C47.7 44 48.8 45 48.8 46.5 C48.8 49.3 44 52.3 44 52.3 Z"
         fill="#ffffff"

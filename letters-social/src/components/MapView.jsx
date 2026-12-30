@@ -12,7 +12,7 @@ function isLikelyMapboxPublicToken(value) {
   return value.startsWith("pk.") && value.split(".").length >= 3 && value.length > 30;
 }
 
-function MapView({ onLocationChange }) {
+function MapView({ onLocationChange, compact = false }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markerRef = useRef(null);
@@ -64,14 +64,16 @@ function MapView({ onLocationChange }) {
         .addTo(map);
       markerRef.current = marker;
 
-      geocoder = new MapboxGeocoder({
-        accessToken: token,
-        mapboxgl,
-        marker: false,
-        placeholder: "Tìm địa điểm...",
-      });
-      map.addControl(geocoder, "top-left");
-      geocoder.on("result", handleGeocoderResult);
+      if (!compact) {
+        geocoder = new MapboxGeocoder({
+          accessToken: token,
+          mapboxgl,
+          marker: false,
+          placeholder: "Tìm địa điểm...",
+        });
+        map.addControl(geocoder, "top-left");
+        geocoder.on("result", handleGeocoderResult);
+      }
       map.on("click", selectPoint);
       map.on("error", (event) => {
         if (event?.error?.status === 401) {
@@ -97,7 +99,7 @@ function MapView({ onLocationChange }) {
       mapRef.current = null;
       markerRef.current = null;
     };
-  }, [hasValidToken, token]);
+  }, [compact, hasValidToken, token]);
 
   if (!hasValidToken) {
     return (
@@ -118,7 +120,7 @@ function MapView({ onLocationChange }) {
   return (
     <div
       ref={containerRef}
-      className="map-container"
+      className={compact ? "map-container map-container-footer" : "map-container"}
       aria-label="Bản đồ chọn vị trí"
     />
   );
