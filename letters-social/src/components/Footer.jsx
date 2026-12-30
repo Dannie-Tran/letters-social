@@ -101,8 +101,8 @@ function Footer() {
             <MapView compact onLocationChange={setFooterLocation} />
             <p className="footer-map-caption">
               {footerLocation
-                ? `Vị trí đã chọn: ${footerLocation.lat.toFixed(5)}, ${footerLocation.lng.toFixed(5)}`
-                : "TP. Hồ Chí Minh (10.77690, 106.70090) — Nhấn vào bản đồ để chọn điểm"}
+                ? `Đã chọn: ${footerLocation.lat.toFixed(5)}, ${footerLocation.lng.toFixed(5)}`
+                : "TP. Hồ Chí Minh (10.77690, 106.70090)"}
             </p>
           </div>
         </div>

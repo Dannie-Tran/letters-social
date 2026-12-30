@@ -904,7 +904,7 @@ button:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 450px) 350px;
+  grid-template-columns: minmax(0, 440px) 380px;
   justify-content: space-between;
   gap: 28px;
   align-items: center;
@@ -1071,7 +1071,7 @@ button:hover {
   color: var(--text-main);
 }
 
-.map-container-footer {
+.map-container.map-container-footer {
   height: 165px;
 }
 
@@ -1079,6 +1079,9 @@ button:hover {
   margin: 0;
   font-size: 11.5px;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .footer-copy {
@@ -1096,8 +1099,8 @@ button:hover {
     gap: 18px;
   }
 
-  .map-container-footer {
-    height: 190px;
+  .map-container.map-container-footer {
+    height: 180px;
   }
 }
 
