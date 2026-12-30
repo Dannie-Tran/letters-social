@@ -96,6 +96,59 @@ function Footer() {
                   letters-social ↗
                 </a>
               </div>
+
+              <div className="footer-socials" aria-label="Mạng xã hội">
+                <a
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn social-fb"
+                  aria-label="Facebook"
+                  title="Facebook"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.87.25-1.46 1.5-1.46h1.6V4.16c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.16H7.8v3h2.56V21h3.14Z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn social-ig"
+                  aria-label="Instagram"
+                  title="Instagram"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.tiktok.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn social-tt"
+                  aria-label="TikTok"
+                  title="TikTok"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://x.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-btn social-tw"
+                  aria-label="Twitter"
+                  title="Twitter / X"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.5 6.6c-.7.3-1.45.5-2.24.6a3.92 3.92 0 0 0 1.72-2.16 7.8 7.8 0 0 1-2.48.95 3.9 3.9 0 0 0-6.64 3.55A11.07 11.07 0 0 1 3.82 5.47a3.9 3.9 0 0 0 1.2 5.2c-.64-.02-1.24-.2-1.76-.49v.05a3.9 3.9 0 0 0 3.13 3.82c-.6.16-1.22.2-1.76.07a3.9 3.9 0 0 0 3.64 2.71A7.83 7.83 0 0 1 2.5 18.5 11.04 11.04 0 0 0 8.48 20.25c7.18 0 11.1-5.95 11.1-11.1 0-.17 0-.34-.01-.5A7.94 7.94 0 0 0 21.5 6.6Z" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
             <form className="footer-feedback" onSubmit={handleFeedbackSubmit} noValidate>

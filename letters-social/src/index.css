@@ -1020,6 +1020,61 @@ button:hover {
   flex-shrink: 0;
 }
 
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.social-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.social-btn:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.social-fb:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.38);
+}
+
+.social-ig:hover {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(221, 42, 123, 0.38);
+}
+
+.social-tt:hover {
+  background: #111827;
+  border-color: #25f4ee;
+  box-shadow: 0 4px 12px rgba(254, 44, 85, 0.38);
+}
+
+.social-tw:hover {
+  background: #1da1f2;
+  border-color: #1da1f2;
+  box-shadow: 0 4px 12px rgba(29, 161, 242, 0.38);
+}
+
 .footer-feedback {
   display: flex;
   flex-direction: column;
